@@ -1,42 +1,46 @@
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-col">
-      <div class="footer-brand">Solo Traveler Trips</div>
-      <p class="footer-desc">A curated, independently verified directory of zero-single-supplement and low-single-supplement tours, cruises, and adventures for people traveling solo.</p>
-      <p class="footer-note">Part of the <a href="{{ site.ecosystem.main }}">Solo Traveler</a> digital ecosystem.</p>
+<footer class="st-footer">
+  <div class="st-container st-footer-inner">
+    <div class="st-footer-brand">Solo Traveler</div>
+    <p class="st-footer-tagline">Solo Traveler is for those who love and dream of traveling alone.</p>
+
+    <form class="st-subscribe-box" action="{{ site.ecosystem.main }}/#/portal/signup" method="get" target="_blank">
+      <input type="email" name="email" placeholder="jamie@example.com" aria-label="Email address for Solo Traveler newsletter">
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <div class="st-social-row" aria-label="Solo Traveler Social Channels">
+      <a href="https://x.com/solotraveler" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="{{ site.ecosystem.main }}" target="_blank" rel="noopener noreferrer" aria-label="Solo Traveler Main Site">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="{{ '/api/v1/trips.json' | relative_url }}" aria-label="JSON API Feed">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+      </a>
     </div>
 
-    <div class="footer-col">
-      <h4>Directory</h4>
-      <ul>
-        <li><a href="{{ '/' | relative_url }}">All Verified Trips</a></li>
-        <li><a href="{{ '/operators/' | relative_url }}">Solo-Friendly Operators</a></li>
-        <li><a href="{{ '/about/' | relative_url }}">Verification Standards</a></li>
-        <li><a href="{{ '/submit/' | relative_url }}">Submit a Low-Supplement Deal</a></li>
-      </ul>
-    </div>
+    <nav class="st-footer-links" aria-label="Footer Navigation">
+      <div class="st-footer-link-row">
+        <a href="{{ site.ecosystem.main }}">Start Here</a>
+        <a href="{{ '/' | relative_url }}">Trips Directory</a>
+        <a href="{{ '/operators/' | relative_url }}">Operators</a>
+        <a href="{{ '/about/' | relative_url }}">How We Verify</a>
+        <a href="{{ site.ecosystem.knowledge }}">Knowledge</a>
+        <a href="{{ site.ecosystem.tools }}">Tools</a>
+        <a href="{{ site.ecosystem.pages }}">Pages</a>
+        <a href="{{ site.ecosystem.api }}">API</a>
+      </div>
+      <div class="st-footer-link-row">
+        <a href="{{ '/submit/' | relative_url }}">Submit a Trip</a>
+        <a href="{{ '/disclosure/' | relative_url }}">Disclosure</a>
+        <a href="{{ '/api/v1/trips.json' | relative_url }}">JSON Feed (v1)</a>
+        <a href="{{ site.ecosystem.main }}">solotraveler.org</a>
+      </div>
+    </nav>
 
-    <div class="footer-col">
-      <h4>Ecosystem & Data</h4>
-      <ul>
-        <li><a href="{{ site.ecosystem.knowledge }}">Solo Travel Knowledge Base</a></li>
-        <li><a href="{{ site.ecosystem.tools }}">Single Supplement Calculators</a></li>
-        <li><a href="{{ site.ecosystem.pages }}">Quick Reference Pages</a></li>
-        <li><a href="{{ '/api/v1/trips.json' | relative_url }}">JSON Feed (v1)</a></li>
-      </ul>
+    <div class="st-footer-copy">
+      &copy; {{ site.time | date: '%Y' }} Solo Traveler (trips.solotraveler.org) &middot; Hosted on GitHub Pages
     </div>
-
-    <div class="footer-col">
-      <h4>Transparency</h4>
-      <ul>
-        <li><a href="{{ '/disclosure/' | relative_url }}">Affiliate & Partner Disclosure</a></li>
-        <li><a href="{{ site.ecosystem.main }}">Editorial Policy</a></li>
-      </ul>
-      <p class="footer-small">Prices and supplement waivers change frequently. Always confirm final single-occupancy pricing directly with the tour operator before booking.</p>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>&copy; {{ site.time | date: '%Y' }} Solo Traveler (solotraveler.org). All rights reserved.</span>
-    <span>Hosted on GitHub Pages &middot; Static Data Architecture</span>
   </div>
 </footer>

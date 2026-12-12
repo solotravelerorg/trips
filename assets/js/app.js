@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile navigation toggle
   const navToggle = document.getElementById("navToggle");
   const mainNav = document.getElementById("mainNav");
   if (navToggle && mainNav) {
@@ -10,11 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Directory Filtering & Sorting
   const tripsGrid = document.getElementById("tripsGrid");
   if (tripsGrid) {
-    const cards = Array.from(tripsGrid.querySelectorAll(".trip-card"));
+    const cards = Array.from(tripsGrid.querySelectorAll(".st-trip-card"));
     const searchInput = document.getElementById("searchInput");
+    const heroSearchBtn = document.getElementById("heroSearchBtn");
     const tierFilter = document.getElementById("tierFilter");
     const regionFilter = document.getElementById("regionFilter");
     const styleFilter = document.getElementById("styleFilter");
@@ -26,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetBtn = document.getElementById("resetFiltersBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
 
-    // Pre-populate operator filter from URL query string (e.g. ?operator=Intrepid+Travel)
     const params = new URLSearchParams(window.location.search);
     if (params.has("operator") && operatorFilter) {
       operatorFilter.value = params.get("operator");
@@ -79,7 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      // Sort visible cards
       visibleCards.sort((a, b) => {
         const suppA = Number(a.dataset.supplement);
         const suppB = Number(b.dataset.supplement);
@@ -101,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       visibleCards.forEach((card) => tripsGrid.appendChild(card));
 
       if (resultsCount) {
-        resultsCount.innerHTML = `Showing <strong>${visibleCards.length}</strong> of ${cards.length} trips`;
+        resultsCount.innerHTML = `Showing <strong>${visibleCards.length}</strong> of ${cards.length} verified itineraries`;
       }
 
       if (emptyState) {
@@ -130,13 +127,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    if (heroSearchBtn) {
+      heroSearchBtn.addEventListener("click", () => {
+        applyFiltersAndSort();
+        tripsGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
     if (resetBtn) resetBtn.addEventListener("click", resetAll);
     if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAll);
 
     applyFiltersAndSort();
   }
 
-  // Trip Submission JSON Generator
   const submitForm = document.getElementById("tripSubmitForm");
   if (submitForm) {
     submitForm.addEventListener("submit", (e) => {

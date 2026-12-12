@@ -1,130 +1,140 @@
 ---
 layout: default
-title: "No & Low Single Supplement Trips Directory"
-description: "Filter verified tours, river cruises, and active small-group adventures with 0% to 15% single supplements."
+title: "Solo Traveler Trips — Curated No & Low Single Supplement Trips"
+description: "Curated small-group tours, river cruises, and expedition voyages with 0% waived or low (≤15%) single supplements."
 ---
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-badge">Updated December 2026 &middot; {{ site.data.trips | size }} Verified Itineraries</div>
-    <h1>Travel Solo Without the Single Supplement Penalty</h1>
-    <p class="hero-lead">A curated directory of small-group tours, river cruises, and expedition voyages offering <strong>0% waived</strong> or <strong>low (&le;15%) single supplements</strong>—with transparent total pricing.</p>
+<section class="st-hero">
+  <div class="st-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1A8FE3"/>
+          <stop offset="48%" stop-color="#276F9B"/>
+          <stop offset="82%" stop-color="#C86D3B"/>
+          <stop offset="100%" stop-color="#E68A3E"/>
+        </linearGradient>
+        <linearGradient id="dune1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0E2A47"/>
+          <stop offset="55%" stop-color="#263B52"/>
+          <stop offset="100%" stop-color="#6B4226"/>
+        </linearGradient>
+        <linearGradient id="dune2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0A1E36"/>
+          <stop offset="60%" stop-color="#1A2C42"/>
+          <stop offset="100%" stop-color="#4A2C18"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="360" fill="url(#skyGrad)"/>
+      <circle cx="1140" cy="115" r="95" fill="#F6AD55" opacity="0.22"/>
+      <path d="M0,210 Q320,165 680,215 T1440,185 L1440,360 L0,360 Z" fill="url(#dune1)" opacity="0.88"/>
+      <path d="M0,255 Q420,215 860,260 T1440,225 L1440,360 L0,360 Z" fill="url(#dune2)"/>
+      <path d="M0,295 Q540,265 1020,305 T1440,280 L1440,360 L0,360 Z" fill="#08172B"/>
+    </svg>
+  </div>
 
-    <div class="hero-stats">
+  <div class="st-container st-hero-content">
+    <h1>Curated no &amp; low single supplement trips for solo travelers.</h1>
+    <p class="st-hero-sub">Verified small-group tours, river cruises, and adventures with 0% waived or &le;15% single supplements.</p>
+
+    <div class="st-hero-search">
+      <label for="searchInput" class="sr-only">Search trips by destination, title, or operator</label>
+      <input type="search" id="searchInput" placeholder="Search Morocco, River Cruise, Intrepid, Japan...">
+      <button type="button" id="heroSearchBtn">Find Trips</button>
+    </div>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    <div class="st-section-bar">
+      <span class="st-kicker">VERIFIED TRIPS DIRECTORY</span>
       {% assign zero_count = 0 %}
       {% for trip in site.data.trips %}
         {% if trip.supplement_percent == 0 %}
           {% assign zero_count = zero_count | plus: 1 %}
         {% endif %}
       {% endfor %}
-      <div class="stat-pill">
-        <span class="stat-num">{{ zero_count }}</span>
-        <span class="stat-label">Zero-Supplement Trips</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-num">{{ site.data.trips | size | minus: zero_count }}</span>
-        <span class="stat-label">Low-Supplement (&le;15%)</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-num">{{ site.data.operators | size }}</span>
-        <span class="stat-label">Vetted Operators</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="directory-section">
-  <div class="container">
-    <!-- Filter & Search Controls -->
-    <div class="filter-panel" role="region" aria-label="Trip Filters">
-      <div class="filter-row-top">
-        <div class="search-box">
-          <label for="searchInput" class="sr-only">Search destination, trip, or operator</label>
-          <input type="search" id="searchInput" placeholder="Search destination, trip title, or operator (e.g., Morocco, River Cruise, Intrepid)...">
-        </div>
-
-        <div class="sort-box">
-          <label for="sortSelect">Sort by:</label>
-          <select id="sortSelect">
-            <option value="supplement-asc">Lowest Supplement % First</option>
-            <option value="total-asc">Lowest Total Solo Cost</option>
-            <option value="total-desc">Highest Total Solo Cost</option>
-            <option value="duration-asc">Shortest Duration</option>
-            <option value="duration-desc">Longest Duration</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="filter-controls">
-        <div class="filter-group">
-          <label for="tierFilter">Supplement Tier</label>
-          <select id="tierFilter">
-            <option value="all">All Tiers (0% – 15%)</option>
-            <option value="Zero Supplement">Zero Supplement (0%)</option>
-            <option value="Low Supplement (≤15%)">Low Supplement (≤15%)</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="regionFilter">Region</label>
-          <select id="regionFilter">
-            <option value="all">All Regions</option>
-            <option value="Europe">Europe</option>
-            <option value="Asia & Pacific">Asia & Pacific</option>
-            <option value="Latin America">Latin America</option>
-            <option value="Africa & Middle East">Africa & Middle East</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="styleFilter">Travel Style</label>
-          <select id="styleFilter">
-            <option value="all">All Styles</option>
-            <option value="Cultural & Overland">Cultural & Overland</option>
-            <option value="Walking & Hiking">Walking & Hiking</option>
-            <option value="Active & Wildlife">Active & Wildlife</option>
-            <option value="River Cruise">River Cruise</option>
-            <option value="Small-Ship & Expedition Cruise">Small-Ship & Expedition Cruise</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="operatorFilter">Operator</label>
-          <select id="operatorFilter">
-            <option value="all">All Operators</option>
-            {% for op in site.data.operators %}
-              <option value="{{ op.name }}">{{ op.name }}</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="maxBudgetFilter">Max Total Solo Price</label>
-          <select id="maxBudgetFilter">
-            <option value="99999">Any Budget</option>
-            <option value="1500">Under $1,500 USD</option>
-            <option value="2500">Under $2,500 USD</option>
-            <option value="3500">Under $3,500 USD</option>
-            <option value="5000">Under $5,000 USD</option>
-          </select>
-        </div>
-
-        <div class="filter-actions">
-          <button type="button" id="resetFiltersBtn" class="btn btn-ghost">Reset</button>
-        </div>
-      </div>
-
-      <div class="results-meta">
-        <span id="resultsCount">Showing <strong>{{ site.data.trips | size }}</strong> of {{ site.data.trips | size }} trips</span>
-        <span class="disclosure-inline">Some links may be affiliate links at no extra cost to you. <a href="{{ '/disclosure/' | relative_url }}">Learn more</a>.</span>
-      </div>
+      <span class="st-kicker-stats">{{ zero_count }} Zero-Supplement &middot; {{ site.data.trips | size | minus: zero_count }} Low-Supplement (&le;15%)</span>
     </div>
 
-    <!-- Trip Cards Grid -->
-    <div class="trips-grid" id="tripsGrid">
+    <div class="st-filter-bar" role="region" aria-label="Filter Trips">
+      <div class="st-filter-item">
+        <label for="tierFilter">Supplement</label>
+        <select id="tierFilter">
+          <option value="all">All (0% – 15%)</option>
+          <option value="Zero Supplement">0% Waived</option>
+          <option value="Low Supplement (≤15%)">Low (&le;15%)</option>
+        </select>
+      </div>
+
+      <div class="st-filter-item">
+        <label for="regionFilter">Region</label>
+        <select id="regionFilter">
+          <option value="all">All Regions</option>
+          <option value="Europe">Europe</option>
+          <option value="Asia & Pacific">Asia & Pacific</option>
+          <option value="Latin America">Latin America</option>
+          <option value="Africa & Middle East">Africa & Middle East</option>
+        </select>
+      </div>
+
+      <div class="st-filter-item">
+        <label for="styleFilter">Travel Style</label>
+        <select id="styleFilter">
+          <option value="all">All Styles</option>
+          <option value="Cultural & Overland">Cultural & Overland</option>
+          <option value="Walking & Hiking">Walking & Hiking</option>
+          <option value="Active & Wildlife">Active & Wildlife</option>
+          <option value="River Cruise">River Cruise</option>
+          <option value="Small-Ship & Expedition Cruise">Small-Ship & Expedition Cruise</option>
+        </select>
+      </div>
+
+      <div class="st-filter-item">
+        <label for="operatorFilter">Operator</label>
+        <select id="operatorFilter">
+          <option value="all">All Operators</option>
+          {% for op in site.data.operators %}
+            <option value="{{ op.name }}">{{ op.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="st-filter-item">
+        <label for="maxBudgetFilter">Max Total Solo</label>
+        <select id="maxBudgetFilter">
+          <option value="99999">Any Price</option>
+          <option value="1500">Under $1,500</option>
+          <option value="2500">Under $2,500</option>
+          <option value="3500">Under $3,500</option>
+          <option value="5000">Under $5,000</option>
+        </select>
+      </div>
+
+      <div class="st-filter-item">
+        <label for="sortSelect">Sort By</label>
+        <select id="sortSelect">
+          <option value="supplement-asc">Lowest Supplement %</option>
+          <option value="total-asc">Lowest Total Cost</option>
+          <option value="total-desc">Highest Total Cost</option>
+          <option value="duration-asc">Shortest Duration</option>
+          <option value="duration-desc">Longest Duration</option>
+        </select>
+      </div>
+
+      <button type="button" id="resetFiltersBtn" class="st-reset-btn">Reset</button>
+    </div>
+
+    <div class="st-results-row">
+      <span id="resultsCount">Showing <strong>{{ site.data.trips | size }}</strong> of {{ site.data.trips | size }} verified itineraries</span>
+      <span class="st-disclosure-note">Transparent solo pricing &middot; <a href="{{ '/disclosure/' | relative_url }}">Affiliate disclosure</a></span>
+    </div>
+
+    <div class="st-trips-grid" id="tripsGrid">
       {% for trip in site.data.trips %}
         {% assign total_solo = trip.base_price_usd | plus: trip.single_supplement_usd %}
-        <article class="trip-card"
+        <article class="st-trip-card"
                  data-title="{{ trip.title | downcase | escape }}"
                  data-destination="{{ trip.destination | downcase | escape }}"
                  data-operator="{{ trip.operator }}"
@@ -135,87 +145,63 @@ description: "Filter verified tours, river cruises, and active small-group adven
                  data-total="{{ total_solo }}"
                  data-duration="{{ trip.duration_days }}">
 
-          <div class="card-top">
-            <div class="card-badges">
+          <div class="st-card-banner {% if trip.supplement_percent == 0 %}banner-zero{% else %}banner-low{% endif %}">
+            <div class="st-card-banner-top">
               {% if trip.supplement_percent == 0 %}
-                <span class="badge badge-zero">0% Single Supplement</span>
+                <span class="st-pill-badge badge-zero">0% Single Supplement</span>
               {% else %}
-                <span class="badge badge-low">+{{ trip.supplement_percent }}% Low Supplement</span>
+                <span class="st-pill-badge badge-low">+{{ trip.supplement_percent }}% Low Supplement</span>
               {% endif %}
-              <span class="badge badge-style">{{ trip.style }}</span>
+              <span class="st-card-duration">{{ trip.duration_days }} Days</span>
             </div>
-            <span class="card-region">{{ trip.region }}</span>
+            <div class="st-card-destination">{{ trip.destination }} &middot; {{ trip.region }}</div>
           </div>
 
-          <h2 class="card-title">{{ trip.title }}</h2>
-
-          <div class="card-meta-line">
-            <span class="meta-item"><strong>Operator:</strong> <a href="{{ '/operators/' | relative_url }}#{{ trip.operator_slug }}">{{ trip.operator }}</a></span>
-            <span class="meta-dot">&middot;</span>
-            <span class="meta-item"><strong>Destination:</strong> {{ trip.destination }}</span>
-            <span class="meta-dot">&middot;</span>
-            <span class="meta-item"><strong>Duration:</strong> {{ trip.duration_days }} Days</span>
-          </div>
-
-          <p class="card-summary">{{ trip.summary }}</p>
-
-          <div class="room-box">
-            <span class="room-label">Accommodation Policy:</span> {{ trip.room_type }}
-          </div>
-
-          <ul class="card-highlights">
-            {% for item in trip.highlights %}
-              <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
-
-          <div class="card-months">
-            <span class="months-label">Eligible Windows:</span>
-            {% for m in trip.departure_months %}
-              <span class="month-tag">{{ m }}</span>
-            {% endfor %}
-          </div>
-
-          <div class="card-footer">
-            <div class="pricing-block">
-              <div class="price-breakdown">
-                Base ${{ trip.base_price_usd }} +
-                {% if trip.single_supplement_usd == 0 %}
-                  <span class="supp-free">$0 supplement</span>
-                {% else %}
-                  <span class="supp-low">${{ trip.single_supplement_usd }} supplement</span>
-                {% endif %}
-              </div>
-              <div class="price-total">
-                ${{ total_solo }} <span class="price-unit">USD Total Solo</span>
-              </div>
+          <div class="st-card-body">
+            <div class="st-card-operator">
+              <a href="{{ '/operators/' | relative_url }}#{{ trip.operator_slug }}">{{ trip.operator }}</a> &middot; {{ trip.style }}
             </div>
 
-            <div class="card-cta">
-              <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}" class="btn btn-primary">
-                View Itinerary &rarr;
+            <h2 class="st-card-title">
+              <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}">{{ trip.title }}</a>
+            </h2>
+
+            <p class="st-card-excerpt">{{ trip.summary }}</p>
+
+            <div class="st-card-room">
+              <strong>Room Policy:</strong> {{ trip.room_type }}
+            </div>
+
+            <div class="st-card-months">
+              {% for m in trip.departure_months %}
+                <span>{{ m }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="st-card-bottom">
+              <div class="st-card-price">
+                <span class="st-price-main">${{ total_solo }} <small>USD</small></span>
+                <span class="st-price-sub">Base ${{ trip.base_price_usd }} + ${{ trip.single_supplement_usd }} supp.</span>
+              </div>
+              <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}" class="st-card-cta">
+                View Trip &rarr;
               </a>
-              <span class="verified-stamp">Verified {{ trip.verified_date }}</span>
             </div>
+
+            <div class="st-card-date">Verified {{ trip.verified_date }}</div>
           </div>
         </article>
       {% endfor %}
     </div>
 
-    <!-- Empty State -->
-    <div class="empty-state hidden" id="emptyState">
-      <h3>No trips match those exact filters</h3>
-      <p>Try broadening your budget, clearing the search term, or viewing all regions.</p>
-      <button type="button" id="emptyResetBtn" class="btn btn-primary">Clear All Filters</button>
+    <div class="st-empty-state hidden" id="emptyState">
+      <h3>No trips match those filters</h3>
+      <p>Clear your search query or reset filters to view all curated solo trips.</p>
+      <button type="button" id="emptyResetBtn" class="st-pill-btn st-pill-primary">Reset All Filters</button>
     </div>
 
-    <!-- Cross-Ecosystem Promo Banner -->
-    <div class="ecosystem-callout">
-      <div>
-        <h3>Comparing a Standard Tour's Single Supplement?</h3>
-        <p>Use our interactive <strong>True Solo Cost &amp; Single Supplement Calculator</strong> on <code>tools.solotraveler.org</code> to see whether a "low base price + 45% supplement" actually beats an all-in zero-supplement tour.</p>
-      </div>
-      <a href="{{ site.ecosystem.tools }}" class="btn btn-outline">Open Solo Cost Calculator &rarr;</a>
+    <div class="st-see-all-row">
+      <a href="{{ '/operators/' | relative_url }}" class="st-see-all">Explore all {{ site.data.operators | size }} solo-friendly operators &rarr;</a>
     </div>
   </div>
 </section>

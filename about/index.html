@@ -1,32 +1,33 @@
 ---
 layout: default
 title: "How We Verify No & Low Single Supplement Trips"
-description: "Our editorial standards for auditing single-occupancy pricing, room guarantees, and supplement percentages."
+description: "Editorial verification rules for auditing single-occupancy pricing and room policies on trips.solotraveler.org."
 ---
 
-<section class="page-header">
-  <div class="container">
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <span class="st-kicker-light">EDITORIAL METHODOLOGY</span>
     <h1>How We Verify Trips</h1>
-    <p class="lead">Every itinerary listed on <code>trips.solotraveler.org</code> undergoes a manual price and room-policy audit before publication.</p>
+    <p>Every itinerary listed on trips.solotraveler.org undergoes a manual price and room-policy check before publication.</p>
   </div>
 </section>
 
-<section class="content-section">
-  <div class="container prose">
-    <h2>1. Strict Supplement Thresholds</h2>
-    <p>We only list trips that fall into two clear tiers:</p>
+<section class="st-directory">
+  <div class="st-container st-prose">
+    <h2>1. Strict 0% to 15% Supplement Cap</h2>
+    <p>We only list trips that fall into two verified tiers:</p>
     <ul>
-      <li><strong>Zero Supplement (0%):</strong> Either the operator waives the single supplement entirely on eligible departures, the vessel/departure is chartered 100% for solo travelers, or private rooms are included as the standard baseline.</li>
-      <li><strong>Low Supplement (&le;15%):</strong> The single room surcharge adds 15% or less on top of the twin-share per-person base price. (Industry averages frequently run 35% to 75%.)</li>
+      <li><strong>Zero Supplement (0%):</strong> The operator waives the single supplement on eligible departures, the ship/departure is chartered 100% for solo travelers, or private rooms are included as standard.</li>
+      <li><strong>Low Supplement (&le;15%):</strong> The single room surcharge adds 15% or less on top of the twin-share per-person base price.</li>
     </ul>
 
     <h2>2. Total Solo Cost Transparency</h2>
-    <p>Marketing banners often highlight a low "from" price that only applies to double occupancy. On every trip card, we calculate and display the <strong>Total Solo Price</strong> (Base Fare + Single Supplement) so you can compare true out-of-pocket costs side by side.</p>
+    <p>Every card calculates and displays the <strong>Total Solo Price</strong> (Base Fare + Single Supplement) upfront so you can compare true out-of-pocket costs without surprises at checkout.</p>
 
-    <h2>3. Mandatory Room-Share Clauses Excluded</h2>
-    <p>Tours that eliminate the supplement <em>only</em> by forcing you to share a twin room with a stranger do not qualify as zero-supplement trips in this directory unless a private-room option at &le;15% is explicitly available and noted.</p>
+    <h2>3. No Mandatory Room-Share Clauses</h2>
+    <p>Itineraries that waive the supplement only by pairing you with a stranger in a twin room do not qualify unless a guaranteed private room option at &le;15% is available.</p>
 
-    <h2>4. Machine-Readable Open Data</h2>
-    <p>Researchers, travel writers, and developers can access the structured JSON feed of this directory at <a href="{{ '/api/v1/trips.json' | relative_url }}"><code>/api/v1/trips.json</code></a>.</p>
+    <h2>4. Open JSON Feed</h2>
+    <p>Developers and travel researchers can consume the structured dataset directly at <a href="{{ '/api/v1/trips.json' | relative_url }}"><code>/api/v1/trips.json</code></a>.</p>
   </div>
 </section>

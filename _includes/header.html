@@ -1,36 +1,28 @@
-<div class="ecosystem-bar">
-  <div class="container ecosystem-inner">
-    <span class="ecosystem-label">Solo Traveler Network:</span>
-    <nav class="ecosystem-links" aria-label="Solo Traveler Ecosystem">
-      <a href="{{ site.ecosystem.main }}">Main</a>
-      <a href="{{ site.ecosystem.knowledge }}">Knowledge</a>
-      <a href="{{ site.ecosystem.tools }}">Tools</a>
-      <a href="{{ site.ecosystem.trips }}" class="active" aria-current="page">Trips</a>
-      <a href="{{ site.ecosystem.pages }}">Pages</a>
-      <a href="{{ site.ecosystem.api }}">API</a>
-    </nav>
-  </div>
-</div>
+<header class="st-header">
+  <div class="st-container st-header-inner">
+    <div class="st-header-left">
+      <a class="st-brand" href="{{ '/' | relative_url }}" aria-label="Solo Traveler Trips Home">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Solo Traveler" class="st-logo" width="36" height="36">
+      </a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="Solo Traveler Trips logo" width="32" height="32">
-      <div class="brand-text">
-        <span class="brand-title">Solo Traveler</span>
-        <span class="brand-sub">TRIPS DIRECTORY</span>
-      </div>
-    </a>
+      <nav class="st-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="{{ site.ecosystem.main }}">Main Site</a>
+        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Trips Directory</a>
+        <a href="{{ '/operators/' | relative_url }}" {% if page.url contains '/operators' %}class="active"{% endif %}>Operators</a>
+        <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>How We Verify</a>
+        <a href="{{ site.ecosystem.knowledge }}">Knowledge</a>
+        <a href="{{ site.ecosystem.tools }}">Tools</a>
+        <a href="{{ site.ecosystem.pages }}">Pages</a>
+        <a href="{{ site.ecosystem.api }}">API</a>
+      </nav>
+    </div>
 
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
-      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Browse Trips</a>
-      <a href="{{ '/operators/' | relative_url }}" {% if page.url contains '/operators' %}class="active"{% endif %}>Operators</a>
-      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>How We Verify</a>
-      <a href="{{ '/submit/' | relative_url }}" class="btn btn-sm btn-outline">Submit a Trip</a>
-    </nav>
+    <div class="st-header-right">
+      <a href="{{ '/api/v1/trips.json' | relative_url }}" class="st-header-link">JSON Feed</a>
+      <a href="{{ '/submit/' | relative_url }}" class="st-pill-btn">Submit a Trip</a>
+      <button class="st-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>

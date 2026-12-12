@@ -1,5 +1,5 @@
 title: "Solo Traveler Trips — Curated No & Low Single Supplement Trips"
-description: "A curated, filterable directory of verified no-single-supplement and low-single-supplement tours, small-ship cruises, and active adventures for solo travelers."
+description: "A curated, filterable directory of verified no-single-supplement and low-single-supplement tours, cruises, and adventures from Solo Traveler."
 url: "https://trips.solotraveler.org"
 baseurl: ""
 lang: "en"
@@ -26,7 +26,7 @@ defaults:
       path: ""
     values:
       layout: "default"
-      image: "/assets/images/og-trips.svg"
+      image: "/assets/images/logo.png"
 
 exclude:
   - Gemfile
