@@ -22,13 +22,15 @@
       "Oct",
       "Nov"
     ],
+    "departure_summary": "Mar\u2013May, Sep\u2013Nov",
     "verified_date": "2026-12-01",
     "summary": "Explore Marrakech, the High Atlas Mountains, Ait Benhaddou, and camp in the Sahara with waived single supplement on select solo-friendly departures.",
     "highlights": [
       "Private room in traditional riads throughout",
       "Overnight Sahara desert camp included",
-      "Local Moroccan trip leader"
+      "Local Moroccan trip leader and small group (max 12)"
     ],
+    "included_notes": "8 nights accommodation (private room), 8 breakfasts, 1 dinner, private minibus transport, and local English-speaking guide.",
     "booking_url": "https://www.intrepidtravel.com/",
     "is_partner": true
   },
@@ -56,13 +58,15 @@
       "Nov",
       "Dec"
     ],
+    "departure_summary": "Jan\u2013Apr, Jul, Nov\u2013Dec",
     "verified_date": "2026-12-01",
     "summary": "Designed exclusively for solo travelers with guaranteed private rooms, cloud forest hikes in Monteverde, Arenal volcano hot springs, and Manuel Antonio coast.",
     "highlights": [
       "100% solo traveler group cohort",
-      "No single supplement\u2014own room standard",
-      "Female Chief Experience Officer (CEO)"
+      "No single supplement\u2014own private hotel room standard",
+      "Female Chief Experience Officer (CEO) & welcome G-Local dinner"
     ],
+    "included_notes": "8 nights private hotel rooms, Monteverde cloud forest walk, welcome dinner, and private shuttle transfers.",
     "booking_url": "https://www.gadventures.com/",
     "is_partner": true
   },
@@ -89,13 +93,15 @@
       "Nov",
       "Dec"
     ],
+    "departure_summary": "Jan\u2013Mar, Oct\u2013Dec",
     "verified_date": "2026-11-28",
     "summary": "Sail across the Arctic Circle past 34 coastal ports with waived single supplements on autumn and winter Northern Lights sailings.",
     "highlights": [
       "Northern Lights Promise on winter voyages",
-      "Full board Norwegian coastal kitchen dining",
-      "Zero single supplement on select cabin grades"
+      "Full-board Norway's Coastal Kitchen dining",
+      "Zero single supplement on select Polar Outside cabin grades"
     ],
+    "included_notes": "11 nights private Polar Outside cabin, full board meals, onboard Coastal Experience Team lectures, and Wi-Fi.",
     "booking_url": "https://www.hurtigruten.com/",
     "is_partner": false
   },
@@ -121,13 +127,15 @@
       "Sep",
       "Oct"
     ],
+    "departure_summary": "Apr\u2013Jun, Sep\u2013Oct",
     "verified_date": "2026-12-03",
     "summary": "Walk the Path of the Gods, Ravello, and Capri from a single base above Amalfi with a modest single room supplement under 10%.",
     "highlights": [
       "Single base hotel\u2014no daily packing",
       "Guided coastal & lemon-grove trails",
-      "Supplement capped at $195 USD"
+      "Supplement capped at $195 USD (9% of base fare)"
     ],
+    "included_notes": "7 nights private room at Hotel Due Torri in Bomerano, 7 breakfasts, 5 dinners, and local hiking guide.",
     "booking_url": "https://www.exodustravels.com/",
     "is_partner": false
   },
@@ -152,13 +160,15 @@
       "Oct",
       "Nov"
     ],
+    "departure_summary": "Apr, Jul, Oct\u2013Nov",
     "verified_date": "2026-11-25",
     "summary": "Entire five-star river ship chartered exclusively for solo travelers\u2014every cabin is double-for-sole-use with zero single supplement.",
     "highlights": [
-      "100% solo ship charter",
+      "100% solo ship charter\u2014every guest travels solo",
       "Included shore excursions in Vienna, Budapest & Salzburg",
       "Welcome solo cocktail reception & hosted dining"
     ],
+    "included_notes": "7 nights double-for-sole-use suite, all onboard meals, drinks package with meals, 7 guided excursions, and gratuities.",
     "booking_url": "https://www.rivieratravel.com/",
     "is_partner": true
   },
@@ -184,13 +194,15 @@
       "Oct",
       "Nov"
     ],
+    "departure_summary": "Mar\u2013May, Oct\u2013Nov",
     "verified_date": "2026-12-04",
     "summary": "Follow historic samurai post towns through the Kiso Valley between Kyoto and Tokyo with luggage transfers and a 12% single room supplement.",
     "highlights": [
-      "Bullet train and luggage forwarding included",
+      "Shinkansen bullet train and luggage forwarding included",
       "Preserved Edo-period towns of Magome & Tsumago",
       "Low 12% supplement compared to 40%+ industry average"
     ],
+    "included_notes": "10 nights private hotel & ryokan rooms, 10 breakfasts, 3 traditional dinners, rail passes, and Explore tour leader.",
     "booking_url": "https://www.exploreworldwide.com/",
     "is_partner": false
   },
@@ -217,13 +229,15 @@
       "Sep",
       "Oct"
     ],
+    "departure_summary": "May\u2013Oct",
     "verified_date": "2026-11-30",
     "summary": "Curated for solo travelers in their 30s and 40s with boutique hotels, Inca Trail day hike to Machu Picchu, and a 10% private room option.",
     "highlights": [
       "Peer-age solo traveler cohort (30s\u201340s)",
-      "Vistadome scenic train to Aguas Calientes",
+      "Vistadome panoramic train to Aguas Calientes",
       "Private room upgrade at 10% of base fare"
     ],
+    "included_notes": "8 nights private boutique hotel rooms, internal flights, Vistadome train, Machu Picchu entry & guide, and 8 breakfasts.",
     "booking_url": "https://www.flashpack.com/",
     "is_partner": false
   },
@@ -252,6 +266,7 @@
       "Nov",
       "Dec"
     ],
+    "departure_summary": "Jan\u2013Apr, Sep\u2013Dec",
     "verified_date": "2026-12-05",
     "summary": "Sail the Nile aboard a 16-passenger traditional dahabiya sailboat with O.A.T.'s signature free single supplement spaces on every departure.",
     "highlights": [
@@ -259,6 +274,7 @@
       "Dedicated free single spaces on all departures",
       "Home-hosted dinner with a local family in Luxor"
     ],
+    "included_notes": "14 nights private rooms & dahabiya cabin, 35 meals, internal flights, Egyptologist Trip Experience Leader, and gratuities.",
     "booking_url": "https://www.oattravel.com/",
     "is_partner": false
   },
@@ -285,6 +301,7 @@
       "Nov",
       "Dec"
     ],
+    "departure_summary": "Jan\u2013Mar, Oct\u2013Dec",
     "verified_date": "2026-12-02",
     "summary": "Chase the aurora borealis along Iceland's South Coast, black sand beaches, and geothermal lagoons with guaranteed private hotel rooms at zero extra cost.",
     "highlights": [
@@ -292,6 +309,7 @@
       "All-solo traveler group",
       "Secret Lagoon & Thingvellir National Park included"
     ],
+    "included_notes": "6 nights private hotel rooms, 6 breakfasts, private winter tour vehicle, aurora hunting stops, and Chief Experience Officer.",
     "booking_url": "https://www.gadventures.com/",
     "is_partner": true
   },
@@ -319,6 +337,7 @@
       "Oct",
       "Nov"
     ],
+    "departure_summary": "Feb\u2013May, Sep\u2013Nov",
     "verified_date": "2026-12-06",
     "summary": "Travel from Hanoi and Halong Bay down to Hoi An and Ho Chi Minh City by sleeper train and private bus with a 14% single room supplement.",
     "highlights": [
@@ -326,6 +345,7 @@
       "Street food walking tour in Hanoi",
       "Total solo cost under $1,360 USD"
     ],
+    "included_notes": "8 nights private hotel rooms + 1 night Halong Bay boat, overnight train Hanoi\u2013Hue, 9 breakfasts, and local leader.",
     "booking_url": "https://www.intrepidtravel.com/",
     "is_partner": true
   }

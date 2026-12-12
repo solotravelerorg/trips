@@ -2,23 +2,34 @@
   <div class="st-container st-header-inner">
     <div class="st-header-left">
       <a class="st-brand" href="{{ '/' | relative_url }}" aria-label="Solo Traveler Trips Home">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Solo Traveler" class="st-logo" width="36" height="36">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Solo Traveler" class="st-logo" width="38" height="38">
+        <span class="st-brand-label">Solo Traveler <strong>Trips</strong></span>
       </a>
 
       <nav class="st-nav" id="mainNav" aria-label="Primary Navigation">
-        <a href="{{ site.ecosystem.main }}">Main Site</a>
         <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Trips Directory</a>
         <a href="{{ '/operators/' | relative_url }}" {% if page.url contains '/operators' %}class="active"{% endif %}>Operators</a>
         <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>How We Verify</a>
-        <a href="{{ site.ecosystem.knowledge }}">Knowledge</a>
-        <a href="{{ site.ecosystem.tools }}">Tools</a>
-        <a href="{{ site.ecosystem.pages }}">Pages</a>
-        <a href="{{ site.ecosystem.api }}">API</a>
+        <div class="st-dropdown">
+          <button type="button" class="st-dropdown-trigger" aria-expanded="false" id="networkMenuBtn">
+            Network <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="st-dropdown-menu" id="networkMenu" role="menu">
+            <a href="{{ site.ecosystem.main }}" role="menuitem">Main Site (solotraveler.org)</a>
+            <a href="{{ site.ecosystem.knowledge }}" role="menuitem">Knowledge Base</a>
+            <a href="{{ site.ecosystem.tools }}" role="menuitem">Solo Calculators &amp; Tools</a>
+            <a href="{{ site.ecosystem.pages }}" role="menuitem">Guides &amp; Pages</a>
+            <a href="{{ site.ecosystem.api }}" role="menuitem">Developer API</a>
+            <a href="{{ '/api/v1/trips.json' | relative_url }}" role="menuitem">Trips JSON Feed (v1)</a>
+          </div>
+        </div>
       </nav>
     </div>
 
     <div class="st-header-right">
-      <a href="{{ '/api/v1/trips.json' | relative_url }}" class="st-header-link">JSON Feed</a>
+      <button type="button" id="headerSavedBtn" class="st-saved-pill" aria-label="View saved trips">
+        Saved (<span id="savedCountBadge">0</span>)
+      </button>
       <a href="{{ '/submit/' | relative_url }}" class="st-pill-btn">Submit a Trip</a>
       <button class="st-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
         <span></span><span></span><span></span>

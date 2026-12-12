@@ -80,6 +80,25 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
       </div>
 
       <div class="st-filter-item">
+        <label for="monthFilter">Departure Month</label>
+        <select id="monthFilter">
+          <option value="all">Any Month</option>
+          <option value="Jan">January</option>
+          <option value="Feb">February</option>
+          <option value="Mar">March</option>
+          <option value="Apr">April</option>
+          <option value="May">May</option>
+          <option value="Jun">June</option>
+          <option value="Jul">July</option>
+          <option value="Aug">August</option>
+          <option value="Sep">September</option>
+          <option value="Oct">October</option>
+          <option value="Nov">November</option>
+          <option value="Dec">December</option>
+        </select>
+      </div>
+
+      <div class="st-filter-item">
         <label for="styleFilter">Travel Style</label>
         <select id="styleFilter">
           <option value="all">All Styles</option>
@@ -117,32 +136,45 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
         <select id="sortSelect">
           <option value="supplement-asc">Lowest Supplement %</option>
           <option value="total-asc">Lowest Total Cost</option>
-          <option value="total-desc">Highest Total Cost</option>
+          <option value="perday-asc">Lowest $/Day Rate</option>
           <option value="duration-asc">Shortest Duration</option>
           <option value="duration-desc">Longest Duration</option>
         </select>
       </div>
-
-      <button type="button" id="resetFiltersBtn" class="st-reset-btn">Reset</button>
     </div>
 
     <div class="st-results-row">
-      <span id="resultsCount">Showing <strong>{{ site.data.trips | size }}</strong> of {{ site.data.trips | size }} verified itineraries</span>
-      <span class="st-disclosure-note">Transparent solo pricing &middot; <a href="{{ '/disclosure/' | relative_url }}">Affiliate disclosure</a></span>
+      <div class="st-results-left">
+        <span id="resultsCount">Showing <strong>{{ site.data.trips | size }}</strong> of {{ site.data.trips | size }} verified itineraries</span>
+        <label class="st-saved-toggle">
+          <input type="checkbox" id="savedOnlyCheckbox"> Saved only
+        </label>
+      </div>
+      <div class="st-results-right">
+        <button type="button" id="copyFilterUrlBtn" class="st-link-action">Copy filter link</button>
+        <span>&middot;</span>
+        <button type="button" id="resetFiltersBtn" class="st-link-action">Reset filters</button>
+        <span>&middot;</span>
+        <a href="{{ '/disclosure/' | relative_url }}" class="st-disclosure-link">Affiliate disclosure</a>
+      </div>
     </div>
 
     <div class="st-trips-grid" id="tripsGrid">
       {% for trip in site.data.trips %}
         {% assign total_solo = trip.base_price_usd | plus: trip.single_supplement_usd %}
+        {% assign per_day = total_solo | divided_by: trip.duration_days %}
         <article class="st-trip-card"
+                 data-id="{{ trip.id }}"
                  data-title="{{ trip.title | downcase | escape }}"
                  data-destination="{{ trip.destination | downcase | escape }}"
                  data-operator="{{ trip.operator }}"
                  data-region="{{ trip.region }}"
+                 data-months="{{ trip.departure_months | join: ',' }}"
                  data-style="{{ trip.style }}"
                  data-tier="{{ trip.supplement_tier }}"
                  data-supplement="{{ trip.supplement_percent }}"
                  data-total="{{ total_solo }}"
+                 data-perday="{{ per_day }}"
                  data-duration="{{ trip.duration_days }}">
 
           <div class="st-card-banner {% if trip.supplement_percent == 0 %}banner-zero{% else %}banner-low{% endif %}">
@@ -152,7 +184,12 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
               {% else %}
                 <span class="st-pill-badge badge-low">+{{ trip.supplement_percent }}% Low Supplement</span>
               {% endif %}
-              <span class="st-card-duration">{{ trip.duration_days }} Days</span>
+              <div class="st-banner-right">
+                <span class="st-card-duration">{{ trip.duration_days }} Days</span>
+                <button type="button" class="st-save-btn" data-save-id="{{ trip.id }}" aria-label="Save {{ trip.title }}" title="Save trip">
+                  &#9734;
+                </button>
+              </div>
             </div>
             <div class="st-card-destination">{{ trip.destination }} &middot; {{ trip.region }}</div>
           </div>
@@ -163,7 +200,7 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
             </div>
 
             <h2 class="st-card-title">
-              <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}">{{ trip.title }}</a>
+              <a href="{{ '/trips/' | append: trip.id | append: '/' | relative_url }}">{{ trip.title }}</a>
             </h2>
 
             <p class="st-card-excerpt">{{ trip.summary }}</p>
@@ -172,10 +209,9 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
               <strong>Room Policy:</strong> {{ trip.room_type }}
             </div>
 
-            <div class="st-card-months">
-              {% for m in trip.departure_months %}
-                <span>{{ m }}</span>
-              {% endfor %}
+            <div class="st-card-meta-line">
+              <span><strong>Departures:</strong> {{ trip.departure_summary }}</span>
+              <span><strong>Rate:</strong> ~${{ per_day }}/day</span>
             </div>
 
             <div class="st-card-bottom">
@@ -183,9 +219,12 @@ description: "Curated small-group tours, river cruises, and expedition voyages w
                 <span class="st-price-main">${{ total_solo }} <small>USD</small></span>
                 <span class="st-price-sub">Base ${{ trip.base_price_usd }} + ${{ trip.single_supplement_usd }} supp.</span>
               </div>
-              <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}" class="st-card-cta">
-                View Trip &rarr;
-              </a>
+              <div class="st-card-actions">
+                <a href="{{ '/trips/' | append: trip.id | append: '/' | relative_url }}" class="st-card-secondary-cta">Details</a>
+                <a href="{{ trip.booking_url }}" target="_blank" rel="noopener noreferrer{% if trip.is_partner %} sponsored{% endif %}" class="st-card-cta">
+                  Book &rarr;
+                </a>
+              </div>
             </div>
 
             <div class="st-card-date">Verified {{ trip.verified_date }}</div>
