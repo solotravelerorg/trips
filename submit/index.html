@@ -1,0 +1,69 @@
+---
+layout: default
+title: "Submit a No or Low Single Supplement Trip"
+description: "Tour operators and solo travelers can submit verified 0% or ≤15% single supplement departures for review."
+---
+
+<section class="page-header">
+  <div class="container">
+    <h1>Submit a Trip for Review</h1>
+    <p class="lead">Know of a tour, river cruise, or expedition offering 0% or &le;15% single supplements? Share the details below for editorial verification.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="submit-grid">
+      <form class="submit-form" id="tripSubmitForm">
+        <div class="form-group">
+          <label for="subOperator">Tour Operator / Cruise Line *</label>
+          <input type="text" id="subOperator" required placeholder="e.g., Intrepid Travel, Riviera Travel">
+        </div>
+
+        <div class="form-group">
+          <label for="subTitle">Itinerary Name *</label>
+          <input type="text" id="subTitle" required placeholder="e.g., Walking the Amalfi Coast">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subBasePrice">Twin-Share Base Price (USD) *</label>
+            <input type="number" id="subBasePrice" required min="1" placeholder="2000">
+          </div>
+          <div class="form-group">
+            <label for="subSuppPrice">Single Supplement (USD) *</label>
+            <input type="number" id="subSuppPrice" required min="0" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subUrl">Direct Itinerary / Offer URL *</label>
+          <input type="url" id="subUrl" required placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label for="subNotes">Eligible Departure Dates &amp; Room Notes</label>
+          <textarea id="subNotes" rows="4" placeholder="Include eligible departure months, cabin/room category, and any booking deadlines..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate JSON Entry</button>
+      </form>
+
+      <div class="submit-sidebar">
+        <div class="info-card">
+          <h3>Submission Checklist</h3>
+          <ul>
+            <li>Single supplement must be <strong>0% to 15%</strong> of base fare.</li>
+            <li>Must guarantee a <strong>private room or cabin</strong> (no forced roommate matching).</li>
+            <li>Publicly verifiable pricing page or promo terms URL required.</li>
+          </ul>
+        </div>
+        <div class="info-card hidden" id="submissionOutputCard">
+          <h3>Formatted JSON Entry</h3>
+          <p class="small">Ready to add to <code>_data/trips.json</code> or email to our editorial desk:</p>
+          <pre id="jsonOutput" class="code-block"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

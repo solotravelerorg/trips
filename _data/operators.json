@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "g-adventures",
+    "name": "G Adventures",
+    "solo_policy": "Launched dedicated 'Solo-ish Adventures' where every traveler gets their own private room with zero single supplement, plus standard tours allow optional My Own Room upgrades.",
+    "typical_supplement": "0% on Solo-ish; 15\u201335% on classic tours",
+    "website": "https://www.gadventures.com/"
+  },
+  {
+    "slug": "intrepid-travel",
+    "name": "Intrepid Travel",
+    "solo_policy": "Runs frequent zero-single-supplement promos on select departures and offers low-cost 'My Own Room' upgrades across 1,000+ small-group itineraries.",
+    "typical_supplement": "0% (promo) to 15\u201325%",
+    "website": "https://www.intrepidtravel.com/"
+  },
+  {
+    "slug": "overseas-adventure-travel",
+    "name": "Overseas Adventure Travel (O.A.T.)",
+    "solo_policy": "Industry leader for older solo travelers (50+); reserves free single spaces on every departure across all land and small-ship itineraries.",
+    "typical_supplement": "0% (guaranteed free single spaces)",
+    "website": "https://www.oattravel.com/"
+  },
+  {
+    "slug": "riviera-travel",
+    "name": "Riviera Travel",
+    "solo_policy": "Charters entire European river cruise vessels exclusively for solo travelers where every stateroom has zero single supplement.",
+    "typical_supplement": "0% on solo-dedicated sailings",
+    "website": "https://www.rivieratravel.com/"
+  },
+  {
+    "slug": "hurtigruten",
+    "name": "Hurtigruten",
+    "solo_policy": "Periodically waives single supplements on Norwegian Coastal Express voyages during shoulder and Northern Lights seasons.",
+    "typical_supplement": "0% (seasonal offers) to 25%",
+    "website": "https://www.hurtigruten.com/"
+  },
+  {
+    "slug": "exodus-adventure-travels",
+    "name": "Exodus Adventure Travels",
+    "solo_policy": "Offers low-supplement single rooms on select European walking and cultural departures, plus dedicated solo departures.",
+    "typical_supplement": "8% to 20%",
+    "website": "https://www.exodustravels.com/"
+  },
+  {
+    "slug": "explore-worldwide",
+    "name": "Explore Worldwide",
+    "solo_policy": "Maintains modest single-room pricing on active and cultural small-group tours, with periodic zero-supplement flash sales.",
+    "typical_supplement": "10% to 20%",
+    "website": "https://www.exploreworldwide.com/"
+  },
+  {
+    "slug": "flash-pack",
+    "name": "Flash Pack",
+    "solo_policy": "Curates boutique group adventures specifically for solo travelers in their 30s and 40s with low-supplement private room upgrades.",
+    "typical_supplement": "10% to 18%",
+    "website": "https://www.flashpack.com/"
+  }
+]

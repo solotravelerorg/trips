@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Solo-Friendly Tour & Cruise Operators"
+description: "How leading small-group tour companies and river cruise lines structure their single supplement policies."
+---
+
+<section class="page-header">
+  <div class="container">
+    <h1>Solo-Friendly Tour &amp; Cruise Operators</h1>
+    <p class="lead">Not all tour operators treat solo travelers equally. Here is how the companies listed in our directory handle private rooms, cabin shares, and single supplements.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="operators-list">
+      {% for op in site.data.operators %}
+        <article class="operator-card" id="{{ op.slug }}">
+          <div class="operator-header">
+            <h2>{{ op.name }}</h2>
+            <span class="badge badge-style">Typical Supplement: {{ op.typical_supplement }}</span>
+          </div>
+          <p>{{ op.solo_policy }}</p>
+          <div class="operator-footer">
+            <a href="{{ op.website }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Visit Operator Website &rarr;</a>
+            <a href="{{ '/' | relative_url }}?operator={{ op.name | url_encode }}" class="link-subtle">Filter trips by {{ op.name }}</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

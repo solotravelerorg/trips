@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /api/v1/trips.json
+---
+{
+  "meta": {
+    "source": "Solo Traveler Trips Directory",
+    "url": "https://trips.solotraveler.org/api/v1/trips.json",
+    "count": {{ site.data.trips | size }},
+    "updated_at": "{{ site.time | date: '%Y-%m-%d' }}"
+  },
+  "trips": {{ site.data.trips | jsonify }}
+}

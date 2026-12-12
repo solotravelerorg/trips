@@ -1,0 +1,35 @@
+title: "Solo Traveler Trips — Curated No & Low Single Supplement Trips"
+description: "A curated, filterable directory of verified no-single-supplement and low-single-supplement tours, small-ship cruises, and active adventures for solo travelers."
+url: "https://trips.solotraveler.org"
+baseurl: ""
+lang: "en"
+
+theme: null
+markdown: kramdown
+permalink: pretty
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+ecosystem:
+  main: "https://www.solotraveler.org"
+  knowledge: "https://knowledge.solotraveler.org"
+  tools: "https://tools.solotraveler.org"
+  trips: "https://trips.solotraveler.org"
+  pages: "https://pages.solotraveler.org"
+  api: "https://api.solotraveler.org"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+      image: "/assets/images/og-trips.svg"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
